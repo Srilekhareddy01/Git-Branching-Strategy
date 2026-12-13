@@ -10,7 +10,4 @@ public class HelloController {
     public String hello() {
         return "Hello Version 1";
     }
-    @GetMapping("/version")
-    public String version(){
-	    return "1.0";}
 }
