@@ -12,7 +12,7 @@ public class HelloController {
     }
     @GetMapping("/version")
     public String version(){
-	    return "1.0";}
+	    return "Hello Version 1.0";}
 <<<<<<< HEAD
 =======
     @GetMapping("/healthcheck")
