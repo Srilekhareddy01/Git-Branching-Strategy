@@ -13,8 +13,8 @@ public class HelloController {
     @GetMapping("/version")
     public String version(){
 	    return "1.0";}
-    @GetMapping("/healthcheck")
-    public String healthcheck()
+    @GetMapping("/version")
+    public String heclthcheck()
     {return "UP";}
     
 }
