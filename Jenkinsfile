@@ -8,20 +8,22 @@ pipeline {
 
     stages {
 
-       stage('Checkout') {
-           steps {
+        stage('Checkout') {
+            steps {
                 checkout scm
             }
         }
 
-       stage('Build') {
+        stage('Build') {
             steps {
-                bat 'mvn clean compile'
+                sh 'mvn clean compile'
             }
         }
+
         stage('Test') {
-           steps {
-                bat 'mvn test'
+            steps {
+                sh 'mvn test'
             }
         }
-    }}
+    }
+}
