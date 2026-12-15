@@ -25,5 +25,26 @@ pipeline {
                 sh 'mvn test'
             }
         }
-    }
+		stage('SonarQube') {
+            steps {
+                sh '''
+                mvn sonar:sonar \
+                -Dsonar.host.url=http://host.docker.internal:9000 \
+                -Dsonar.token=squ_c9616990be5e2e5c8ad203f4ad2dc665eb1ab327 \
+                -Dsonar.projectKey=demoapp
+                '''
+            }
+        }
+		stage('Docker Build') {
+			steps {
+				sh 'docker build -t demoapp:v1 .'
+			}
+		}
+		stage('Deploy') {
+			steps {
+				sh 'kubectl apply -f k8s/deployment.yaml'
+				sh 'kubectl apply -f k8s/service.yaml'
+			}
+		}
+}
 }
