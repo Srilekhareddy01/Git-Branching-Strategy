@@ -15,11 +15,12 @@ public class HelloController {
     @GetMapping("/version")
     public String version(){
 	    return "Hello Version 1.0";}
-<<<<<<< HEAD
-=======
     @GetMapping("/healthcheck")
     public String healthcheck(){
 	    return "UP";}
+<<<<<<< HEAD
 >>>>>>> feature/health-check
 >>>>>>> release/1.0
+=======
+>>>>>>> develop
 }
