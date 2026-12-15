@@ -28,7 +28,7 @@ pipeline {
 		stage('SonarQube') {
             steps {
                 sh '''
-                mvn sonar:sonar \
+                mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                 -Dsonar.host.url=http://host.docker.internal:9000 \
                 -Dsonar.token=squ_c9616990be5e2e5c8ad203f4ad2dc665eb1ab327 \
                 -Dsonar.projectKey=demoapp
